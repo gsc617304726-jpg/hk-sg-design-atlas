@@ -1,0 +1,75 @@
+.uk .mapstage{background:radial-gradient(ellipse at 47% 41%,#fff 10%,#f6f5ff 62%,#eeedf9)}
+.uk .mapwrap{min-height:0;position:relative}
+.uk .mapwrap svg{overflow:hidden}
+.uk .ukarea{font:600 8px system-ui;letter-spacing:1.6px;fill:#9086ab}
+.uk .uksea{font:500 9px system-ui;letter-spacing:2px;fill:#a29db6}
+.uk .uk-chart .region-title{font-weight:750}.uk .uk-chart .region-en{font-size:10px}
+.uk .uk-chart .pin .short{font-size:13px}
+.uk .uk-chart .pin .pinrank{font-size:10.5px;fill:#716489}
+.uk .uk-chart .pin:hover text,.uk .uk-chart .pin:focus text,.uk .uk-chart .pin.selected text{fill:white}
+.uk .uk-chart .leader{stroke:#9983c9;stroke-width:1.05;pointer-events:none}
+.uk .uk-chart .zone-dots,.uk .uk-chart .zone-wash,.uk .pin-glow{pointer-events:none}
+.uk .uk-chart .zone-dots{stroke:#9780c7;opacity:.8}
+.uk .uk-chart .pin-disc{fill:#6954eb}
+.uk .uk-chart .rose .pin-disc{fill:#da579c}
+.uk .uk-chart .rose .pulse{stroke:#df5fa3}
+.uk .uk-chart .rose .pin-glow{fill:#f577b3}
+.uk .uk-chart .london-pin rect{fill:#5340c9;stroke:#5340c9}
+.uk .inset{fill:#ede9fdcb;stroke:#dcd5f4}
+.uk .ukcaps{font-size:17px;font-weight:750;letter-spacing:1.6px;fill:#473793}
+.uk .minor{font-size:12px;fill:#6e638a}
+.uk .ukLondon .pin-core{r:3px}
+.uk .ukLondon .pin-disc{r:6px}
+.uk .ukLondon .pulse{r:5px}
+.uk .mapnote{pointer-events:none;bottom:50px}
+.uk .mapfooter{bottom:16px}.uk .mapcredits,.uk .mapcredits a{opacity:1;color:#756994;font-size:10px}
+.uk .mapstage .zoom{bottom:48px}
+.uk .rank{font-size:12px;min-width:46px;padding:0 4px}
+.uk .uk-heading{font-size:11px;color:#5944b0;letter-spacing:1.2px;background:#f5f3ff;padding:6px 10px;border-radius:5px}
+.uk .schoolrow{align-items:center}.uk .schoolrow strong{font-size:14px}
+.uk .sheet .eyebrow{letter-spacing:1px}
+.uk .uk-tabs{z-index:4;scroll-margin-top:0;gap:clamp(10px,3vw,30px)}
+.uk .uk-tabs a{min-height:43px;display:grid;place-items:center;flex:none;padding:4px 1px 12px}
+.uk .uk-copy{min-width:0}.uk .uk-copy .textpart{line-height:1.9}
+.uk .uk-article .sectiontitle a{font-size:12px;white-space:nowrap}
+.uk .uk-article .sectiontitle{gap:14px}
+.uk .uk-article .tables table{min-width:0;table-layout:auto;width:100%}
+.uk .uk-article .tables td:first-child{min-width:76px}
+.uk .uk-article .tables th,.uk .uk-article .tables td{font-size:14px;padding:12px 14px}
+.uk .uk-article .uk-copy .highlight{margin-top:0;font-size:18px}
+.uk .uk-article .evidence .tables td:nth-child(2){width:auto}
+.uk .uk-links,.uk .uk-picks{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 16px}
+.uk .uk-links a,.uk .uk-picks a,.uk .uk-open{background:white;border:1px solid #ddd6f8;border-radius:9px;font-size:13px;padding:8px 14px}
+.uk .uk-open{display:inline-block;margin-top:15px;background:#5243c6;color:white}
+.uk .uk-foot{color:#706989;font-size:12px}
+.uk .uk-jobs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr));margin:25px 0}
+.uk .uk-jobs section{background:white;padding:22px;border:1px solid #e4dff4;border-radius:14px}
+.uk .uk-jobs h3{margin:0}.uk .uk-jobs p{font-size:14px}.uk .uk-jobs section>a{font-size:13px}
+.uk .hero .eyebrow{letter-spacing:1.3px}
+.uk .page{overflow-wrap:anywhere}
+.uk .mapstage .pin text{pointer-events:none}
+.uk .shot img{max-height:530px}
+.uk #lightbox p{font-size:12px}
+@media(max-width:950px){.uk .mapstage{padding:20px 10px}.uk .mapnote{left:14px}.uk .mapfooter{left:14px;right:14px}}
+@media(max-width:650px){
+.uk .mapstage{height:auto;min-height:0;padding:22px 6px 90px}
+.uk .mapwrap{height:auto;aspect-ratio:596/615;width:100%;margin:20px auto 0}
+.uk .maphead{padding:0 10px}.uk .motiontoggle{top:63px}
+.uk .uk-chart .pin .short{font-size:15px}.uk .uk-chart .pin .pinrank{font-size:12px}
+.uk .mapnote{bottom:58px}.uk .mapstage .zoom{display:flex;bottom:53px}
+.uk .zoom button{width:30px;height:30px}
+.uk .page{padding-left:16px;padding-right:16px}
+.uk .uk-tabs{justify-content:space-between;gap:2px;padding-top:7px}
+.uk .uk-tabs a{font-size:clamp(10px,3.1vw,13px);padding:9px 0}
+.uk .uk-article .sectiontitle h2{font-size:18px}
+.uk .hero .track{float:none;display:inline-block;margin:0 0 10px}
+.uk .levelbar{padding:10px 8px}.uk .level-switch{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+.uk .level-switch a{padding:6px 1px;text-align:center;font-size:12px}.uk .level-switch span{display:none}
+.uk .uk-copy .tables td,.uk .uk-copy .tables th{font-size:12px;padding:10px}
+.uk .uk-copy .tables{overflow-x:auto}.uk .uk-copy .tables table{min-width:310px}
+.uk .uk-article .uk-copy .highlight{font-size:16px}
+.uk .brandtext,.uk nav span{display:none}.uk nav{gap:12px}.uk nav a{font-size:12px}
+.uk .sheet{top:50px}.uk .uk-jobs{grid-template-columns:1fr}
+.uk .mapfooter{bottom:9px}
+}
+.uk-select{margin-top:12px;display:block;border:1px solid #ddd6fa;border-radius:9px;width:100%;padding:7px 12px;background:white;font-size:13px;color:#504293}.uk .sidebar .stats{margin-bottom:14px}.uk .sidebar .filter-label{margin-top:14px}.uk .mapstage .pin .label-card{pointer-events:all}.uk .uk-chart .london-pin text{fill:white}
