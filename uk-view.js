@@ -64,8 +64,12 @@ function ukPage(p){
  const pr=p.owner?P(p.owner):null
  const pic=p.images[0],isCareer=p.category==='jobs'
  const tip=['专业介绍','研究与教学','课程单元','材料要求'][p.tab]
- const source=pic?`<button class="shot" data-image="${asset(pic)}"><img src="${asset(pic)}" alt="${esc(p.title+' · '+p.caption)}"><span>${esc(p.caption)}　·　点击放大 ↗</span></button>`:''
- const origin=pr?`<a class="uk-open" href="${esc(p.dest)}" target="_blank" rel="noopener">查阅${tip}原文 ↗</a>`:''
+ const source=(p.images||[]).map((path,i)=>{
+ const label=p.captions?.[i]||p.caption
+ const link=p.originals?.length>1 && (i===0||p.originals[i]!==p.originals[0])?`<a class="uk-open" href="${esc(i?p.originals[i]:p.dest)}" target="_blank" rel="noopener noreferrer">${i?esc(label):"查阅"+tip}原文 ↗</a>`:''
+ return (i?'<div style="height:16px"></div>':'')+`<button type="button" class="shot" data-image="${asset(path)}"><img src="${asset(path)}" alt="${esc(p.title+' · '+label)}"><span>${esc(label)}　·　点击放大 ↗</span></button>`+link
+ }).join('')
+ const origin=pr&&!(p.originals?.length>1)?`<a class="uk-open" href="${esc(p.dest)}" target="_blank" rel="noopener">查阅${tip}原文 ↗</a>`:''
  const inner=`<div class="highlight">${esc(p.highlight)}</div>${p.tables.map(tablehtml).join('')}${p.texts.map(t=>`<div class="textpart ${t.role==='label'?'label':''}">${esc(t.text)}</div>`).join('')}`
  let extra=''
  if(p.list)extra='<div class="uk-picks">'+p.list.map(id=>`<a href="${route('program/'+id+'/apply')}">${S(P(id).school).short} · ${P(id).name} ↗</a>`).join('')+'</div>'
