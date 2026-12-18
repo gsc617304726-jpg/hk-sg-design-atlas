@@ -57,7 +57,7 @@ function ukMount(list){
  if(state.school&&!list.some(s=>s.id===state.school)){$('#sheet').innerHTML='';state.school=null}
 }
 function ukSources(p){
- const desc=u=>u.includes('topuniversities')?'QS 排名':u.includes('website-files')?'GSA 官方指南':u.includes('prospects.ac.uk')?'Prospects':u.includes('service.gov.uk')?'英国政府职业资料':u.includes('programme-spec')||u.includes('.pdf')?'文档原文':new URL(u).hostname.replace(/^www\./,'')
+ const desc=u=>u.includes('topuniversities')?'QS 排名':u.includes('website-files')?'GSA 官方指南':u.includes('prospects.ac.uk')?'Prospects':u.includes('service.gov.uk')?'英国政府职业资料':u.includes('intogames.org')?'Into Games':u.includes('iim.fr')?'IIM':u.includes('ied.edu')?'IED':u.includes('programme-spec')||u.includes('.pdf')?'文档原文':new URL(u).hostname.replace(/^www\./,'')
  return p.urls.length?`<div class="uk-links">${p.urls.map((u,i)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(u)}">${i===0&&p.owner?'专业官网':esc(desc(u))} ↗</a>`).join('')}</div>`:''
 }
 function ukPage(p){
@@ -65,19 +65,22 @@ function ukPage(p){
  const pic=p.images[0],isCareer=p.category==='jobs'
  const tip=['专业介绍','研究与教学','课程单元','材料要求'][p.tab]
  const source=(p.images||[]).map((path,i)=>{
- const label=p.captions?.[i]||p.caption
- const link=p.originals?.length>1 && (i===0||p.originals[i]!==p.originals[0])?`<a class="uk-open" href="${esc(i?p.originals[i]:p.dest)}" target="_blank" rel="noopener noreferrer">${i?esc(label):"查阅"+tip}原文 ↗</a>`:''
- return (i?'<div style="height:16px"></div>':'')+`<button type="button" class="shot" data-image="${asset(path)}"><img src="${asset(path)}" alt="${esc(p.title+' · '+label)}"><span>${esc(label)}　·　点击放大 ↗</span></button>`+link
+  const label=p.captions?.[i]||p.caption
+  const url=(i===0?p.dest:null)||p.originals?.[i]||p.urls[0]
+  const caption=i?'查阅对应原文':pr?'查阅'+tip+'原文':'查看岗位职责'
+  const link=url&&(!i||url.split('#')[0]!==p.originals?.[i-1]?.split('#')[0])?`<a class="uk-open" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${caption} ↗</a>`:''
+  const ref=p.images.length>1?(i+1)+' / '+p.images.length+'　':''
+  return `<div style="margin-bottom:16px"><button type="button" class="shot" data-image="${asset(path)}"><img src="${asset(path)}" alt="${esc(p.title+' · '+label)}"><span>${ref}${esc(label)}　·　点击放大 ↗</span></button>${link}</div>`
  }).join('')
- const origin=pr&&!(p.originals?.length>1)?`<a class="uk-open" href="${esc(p.dest)}" target="_blank" rel="noopener">查阅${tip}原文 ↗</a>`:''
+ const origin=!pic&&pr?`<a class="uk-open" href="${esc(p.dest)}" target="_blank" rel="noopener noreferrer">查阅${tip}原文 ↗</a>`:''
  const inner=`<div class="highlight">${esc(p.highlight)}</div>${p.tables.map(tablehtml).join('')}${p.texts.map(t=>`<div class="textpart ${t.role==='label'?'label':''}">${esc(t.text)}</div>`).join('')}`
  let extra=''
  if(p.list)extra='<div class="uk-picks">'+p.list.map(id=>`<a href="${route('program/'+id+'/apply')}">${S(P(id).school).short} · ${P(id).name} ↗</a>`).join('')+'</div>'
  const archived=p.slide&&p.slide<=84&&p.n!==3&&p.n!==4?`<details><summary>查看早期 PPT 第 ${p.slide} 页（历史版本）</summary><p>旧稿内容可能与当前招生资料不同，申请请以上方更新及官网为准。</p><img class="slideimg" data-level="uk" data-slide="${p.slide}" alt="历史资料"></details>`:''
  return `<article class="uk-article"><div class="sectiontitle"><h2>${esc(p.title)}</h2><a href="${route('page/'+p.n)}">资料 ${String(p.n).padStart(3,'0')} ↗</a></div>
- <div class="${pic?'evidence':''}">${pic?'<div>'+source+origin+'</div>':''}<div class="uk-copy">${inner}${!pic?origin:''}</div></div>${extra}
+ <div class="${pic?'evidence':''}">${pic?'<div>'+source+'</div>':''}<div class="uk-copy">${inner}${!pic?origin:''}</div></div>${extra}
  ${ukSources(p)}<p class="uk-foot">${isCareer?'职业资料用于了解工作任务，不代表当前有空缺。':pr?['项目练习为学习建议，学制按全日制说明。','依据公开教师名单或研究成果整理，具体授课与指导人选以院系安排为准。','课程举例含 2026/27 公布版本，选修和学分可能调整。','IELTS 以总分 / 单项最低分表示。未列必交的项目仍可能要求补件。'][p.tab]:'网页更新于 '+D.verified}</p>${archived}</article>`
 }
 function ukJobLinks(jobs,p){
- return `<div class="highlight"><strong>用这项练习准备求职作品</strong><br>${esc(p.project)}</div><div class="uk-jobs">${jobs.map(j=>`<section><h3><a href="${route('job/'+j.id)}">${esc(j.name)} ↗</a></h3><p>${esc(j.task)}</p><p>${esc(j.practice)}</p><a target="_blank" rel="noopener" href="${esc(j.url)}">${esc(j.label)} ↗</a></section>`).join('')}</div>`
+ return `<div class="highlight"><strong>从「${esc(p.key)}」开始准备求职作品</strong><br>${esc(p.project)}</div><div class="uk-jobs">${jobs.map(j=>`<section><h3><a href="${route('job/'+j.id)}">${esc(j.name)} ↗</a></h3><p>${esc(j.task)}</p><p><strong>作品集重点　</strong>${esc(j.evidence||j.practice)}</p><a target="_blank" rel="noopener noreferrer" href="${esc(j.url)}">${esc(j.label)} ↗</a>${j.also?`<p><small>延伸阅读　<a target="_blank" rel="noopener noreferrer" href="${esc(j.also.url)}">${esc(j.also.label)} ↗</a></small></p>`:''}</section>`).join('')}</div><p class="uk-foot">以上链接介绍岗位职责与技能，供选课和准备作品集使用。具体招聘以雇主当期公告为准。</p>`
 }
